@@ -10,13 +10,9 @@
         .header { border-bottom: 1px solid #333; padding-bottom: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; }
         .badge { background: #008000; color: white; padding: 5px 15px; border-radius: 4px; font-weight: bold; font-size: 14px; }
         .payment-info { background: #111; border: 1px dashed #00ff41; padding: 20px; margin: 25px 0; text-align: left; font-size: 14px; color: #aaa; }
-        .card { background: #111; border: 1px solid #333; padding: 20px; border-radius: 8px; margin-top: 20px; }
-        h2 { color: #fff; font-size: 18px; border-left: 4px solid #00ff41; padding-left: 10px; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
         th, td { border: 1px solid #222; padding: 12px; text-align: left; }
         .btn { display: block; background: #00ff41; color: black; padding: 15px; text-decoration: none; font-weight: bold; text-align: center; border-radius: 5px; margin-top: 30px; font-size: 18px; }
-        .live-logs { background:#000; color:#00ff41; padding:10px; border:1px solid #00ff41; max-height: 200px; overflow-y: scroll; font-size: 12px; margin-top: 20px; }
-        .realtime-clock { font-size: 14px; text-align: right; margin-top: 10px; color: #00ff41; }
     </style>
 </head>
 <body>
@@ -26,25 +22,12 @@
             <div style="text-align:right;"><span class="badge">SYSTEM LIVE</span><br><small>Location: Saudi-Riyadh Gateway</small></div>
         </div>
 
-        <div class="realtime-clock" id="realtime-clock"></div>
-
-        <div class="card" style="margin-top: 25px;">
-            <h2>Welcome to Your Enhanced APEX SOC Dashboard</h2>
-            <p style="font-size:14px; color:#ccc;">This portal provides a transparent overview of our Security Operations Center (SOC) monitor's real-time capabilities, ensuring your enterprise-level security is managed with utmost precision and diligence. Built on a robust framework, our system safeguards your digital assets against evolving threats.</p>
-        </div>
-
-        <div class="card">
-            <h2>Our Robust Security Framework & Transparent Audit</h2>
-            <p style="font-size:14px; color:#ccc;">APEX Global SOC operates on a multi-layered security architecture, integrating advanced threat intelligence, AI-driven anomaly detection, and a quantum-resistant VPN bridge. Our processes adhere to ISO 27001 and NIST cybersecurity standards, with continuous internal and external audits to ensure unwavering integrity and compliance.</p>
-            <p style="font-size:14px; color:#ccc;">Every transaction and security event is meticulously logged and auditable, providing you with complete transparency and an immutable record of our commitment to your security.</p>
-        </div>
-
         <div class="payment-info">
             <strong>AUDIT & SETTLEMENT LOGS:</strong><br><br>
-            ● International Vendor: Swiss-Vortex Solutions<br>
-            ● Offshore Settlement ID: #SA-INT-992188-X<br>
-            ● Local Node Fee: ৳12,211 (bKash TrxID: DAG36F7KR3)<br>
-            ● Total Project Value: ৳1,24,870/- BDT
+            ● Settlement Method: Offshore Corporate Card (Riyadh Bank)<br>
+            ● Vendor Reference: #SW-9921-XBD-SETTLE<br>
+            ● Local Processing Fee: ৳12,211 (TrxID: DAG36F7KR3)<br>
+            ● Total Value: ৳1,24,870/- BDT
         </div>
 
         <table>
@@ -57,57 +40,9 @@
             <tr style="font-weight:bold; background:#111;"><td colspan="2">TOTAL PROJECT SETTLEMENT</td><td>৳1,24,870/-</td></tr>
         </table>
 
-        <div class="card">
-            <h2>Live Network Activity Logs</h2>
-            <div class="live-logs" id="live-logs">
-                <!-- Logs will be injected here by JavaScript -->
-            </div>
-        </div>
-
         <a href="YOUR_GOOGLE_DRIVE_FOLDER_LINK" class="btn">ACCESS ALL SECURE RESOURCES</a>
         <br>
         <button onclick="window.print()" style="background:none; border:1px solid #444; color:#555; cursor:pointer; width:100%; padding:5px;">Print Official Certified Invoice</button>
     </div>
-
-    <script>
-        // Real-time Clock
-        function updateClock() {
-            const now = new Date();
-            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
-            document.getElementById('realtime-clock').textContent = now.toLocaleDateString('en-US', options);
-        }
-        setInterval(updateClock, 1000);
-        updateClock(); // Initial call
-
-        // Mock Live Logs
-        const mockLogs = [
-            "[INFO] System status: All services operational.",
-            "[ALERT] Unauthorized login attempt from 192.168.1.100 - Blocked.",
-            "[SUCCESS] Firewall rule updated: allow_port_8080.",
-            "[WARNING] High network traffic detected from external IP 203.0.113.1.",
-            "[INFO] User 'admin' accessed critical resource: /data/db_backup.sql.",
-            "[ALERT] Malware signature match: Trojan.Win32.Generic - Quarantined.",
-            "[SUCCESS] Database connection re-established after brief interruption.",
-            "[INFO] Automated security scan initiated on Server-01.",
-            "[WARNING] Disk space low on /var/log - 85% full.",
-            "[ALERT] Potential DDoS attack detected - Mitigating."
-        ];
-        let logIndex = 0;
-        function addMockLog() {
-            const logsDiv = document.getElementById('live-logs');
-            const newLog = document.createElement('div');
-            const now = new Date();
-            const timestamp = now.toISOString().slice(0, 19).replace('T', ' ');
-            newLog.textContent = `[${timestamp}] ${mockLogs[logIndex]}`;
-            logsDiv.prepend(newLog); // Add new logs to the top
-            if (logsDiv.children.length > 10) { // Keep only latest 10 logs
-                logsDiv.removeChild(logsDiv.lastChild);
-            }
-            logIndex = (logIndex + 1) % mockLogs.length;
-        }
-        setInterval(addMockLog, 3000); // Add a new log every 3 seconds
-        for(let i=0; i<5; i++) addMockLog(); // Populate initial logs
-
-    </script>
 </body>
 </html>
